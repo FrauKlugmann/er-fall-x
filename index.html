@@ -338,7 +338,7 @@ function mk_pinnwand(){const k=3+rand(5),a=2+rand(8),g=pick([3,4,5]),p=pick([1.5
  const m=2+rand(4),b=2+rand(7);
  const t2=C(`Ein Zeuge hat den Term <b>${m} · (x + ${b})</b> notiert. Welcher Satz passt dazu?`,[`das ${VIEL[m]} der Summe aus einer Zahl und ${b}`,`die Summe aus dem ${VIEL[m]}n einer Zahl und ${b}`,`das ${VIEL[m]} einer Zahl, vermehrt um ${b}`,`eine Zahl, vermehrt um das ${VIEL[m]} von ${b}`],0,{lh:{g:`${m} · (x + ${b})`,s:"passender Satz"},tip1:"Die Klammer gehört zusammen – was wird hier vervielfacht?",tip2:`Die ganze Summe x + ${b} wird mit ${m} multipliziert.`});
  const t3q=`Der Verdächtige ist mit dem Taxi geflohen. Der Fahrer verlangt ${g} € Grundpreis und ${de(p)} € pro Kilometer. Stellt einen Term für den Fahrpreis in € bei x Kilometern auf.`;
- const t3=TMk(t3q+vl(t3q),`${g}+${p}*x`,`${g} + ${de(p)} · x`,"gleich",{lh:{g:`${g} € Grundpreis, ${de(p)} € pro km`,s:"Term für x km"},tip1:"Was zahlt man immer? Was kommt pro Kilometer dazu?",tip2:`Grundpreis plus ${de(p)} € für jeden der x Kilometer.`});
+ const t3=TMk(t3q,`${g}+${p}*x`,`${g} + ${de(p)} · x`,"gleich",{lh:{g:`${g} € Grundpreis, ${de(p)} € pro km`,s:"Term für x km"},tip1:"Was zahlt man immer? Was kommt pro Kilometer dazu?",tip2:`Grundpreis plus ${de(p)} € für jeden der x Kilometer.`});
  return [t1,t2,t3]}
 function mk_akte(){const a=3+rand(4),b=2+rand(8),x=-(2+rand(4));
  const v=a*x-b;
@@ -348,7 +348,7 @@ function mk_akte(){const a=3+rand(4),b=2+rand(8),x=-(2+rand(4));
  const t2=Sx(`Ein Hinweis in der Akte: Der Termwert von <b>${c} · x + ${d}</b> ist <b>größer als ${grenze}</b>. Tippt alle Zahlen an, die für x infrage kommen.`,pool.map(Zm),ans.map(Zm),{pre:"x ∈ ",hint:"Setzt jede Zahl ein und vergleicht mit "+grenze+".",lh:{g:`${c} · x + ${d} > ${grenze}`,s:"passende x"},tip1:"Rechnet für jede Zahl den Termwert aus.",tip2:`Zum Beispiel x = 5: ${c} · 5 + ${d} = ${c*5+d}.`});
  const tm=pick([15,20,25,30]),s0=pick([2,3]),w=pick([0.6,0.8,1.2]);
  const t3q=`Laut Akte entfernt sich das Fluchtauto vom Tatort. Nach t Minuten ist es <b>${s0} + ${de(w)} · t</b> Kilometer entfernt. Wie weit ist es nach ${tm} Minuten entfernt (in km)?`;
- const t3=T(t3q+vl(t3q.replace(/<[^>]+>/g,"")),"N",r2(s0+w*tm),{lh:{g:`${s0} + ${de(w)} · t, t = ${tm}`,s:"Entfernung in km",e:"km"},tip1:"Setzt die Minuten für t ein.",tip2:`${de(w)} · ${tm} = ${de(r2(w*tm))}, dann ${s0} dazu.`});
+ const t3=T(t3q,"N",r2(s0+w*tm),{lh:{g:`${s0} + ${de(w)} · t, t = ${tm}`,s:"Entfernung in km",e:"km"},tip1:"Setzt die Minuten für t ein.",tip2:`${de(w)} · ${tm} = ${de(r2(w*tm))}, dann ${s0} dazu.`});
  return [t1,t2,t3]}
 function mk_notiz(){const a=5+rand(5),b=1+rand(a-2),c=2+rand(5),d=1+rand(c-1),e=2+rand(8);
  const t1=TMk(`Im Notizbuch steht ein langer Term. Fasst ihn so weit wie möglich zusammen:<br><b>${a} · x + ${c} · y − ${b} · x − ${d} · y + ${e}</b>`,`${a-b}*x+${c-d}*y+${e}`,`${a-b} · x + ${c-d} · y + ${e}`,"zf",{lh:{g:`${a} · x + ${c} · y − ${b} · x − ${d} · y + ${e}`,s:"zusammengefasster Term"},tip1:"x-Glieder, y-Glieder und Zahlen getrennt zusammenfassen.",tip2:`x: ${a} − ${b}. y: ${c} − ${d}. Die Zahl ${e} bleibt.`});
@@ -366,7 +366,7 @@ function mk_schrank(){const a=2+rand(4),b=2+rand(5);
  const t2=C(`Welcher Term ist gleich <b>${m*n}x²</b>?`,[`${m}x · ${n}x`,`${m}x · ${n}`,`${m}x + ${n}x`,`${m*n}x · x · x`],0,{lh:{g:`${m*n}x²`,s:"gleichwertiges Produkt"},tip1:"x² entsteht aus x · x.",tip2:`Zahl: ${m} · ${n} = ${m*n}. Und genau zweimal x.`});
  const L=pick([3,4]),B=2,xv=pick([1.5,2.5,0.5]);
  const t3q=`Der Teppich im Büro ist ${L}x lang und ${B}x breit. Für x = ${de(xv)} m: Wie groß ist sein Flächeninhalt in m²?`;
- const t3=T(t3q+vl(t3q),"N",r2(L*B*xv*xv),{lh:{g:`${L}x lang, ${B}x breit, x = ${de(xv)} m`,s:"Flächeninhalt in m²",e:"m²"},tip1:`Vereinfacht zuerst: ${L}x · ${B}x = ?`,tip2:`${L*B}x². Für x = ${de(xv)}: ${L*B} · ${de(xv)} · ${de(xv)}.`});
+ const t3=T(t3q,"N",r2(L*B*xv*xv),{lh:{g:`${L}x lang, ${B}x breit, x = ${de(xv)} m`,s:"Flächeninhalt in m²",e:"m²"},tip1:`Vereinfacht zuerst: ${L}x · ${B}x = ?`,tip2:`${L*B}x². Für x = ${de(xv)}: ${L*B} · ${de(xv)} · ${de(xv)}.`});
  return [t1,t2,t3]}
 let TAFEL=null;
 const MAKERS={pinnwand:mk_pinnwand,akte:mk_akte,notiz:mk_notiz,schrank:mk_schrank};
